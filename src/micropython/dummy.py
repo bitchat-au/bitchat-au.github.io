@@ -49,21 +49,13 @@ def show_inner_dot_animation():
     display.show(Image(frames[frame]))
 
 
-led_images = [
-    [
-        [0, 0, 0, 0, 0],
-        [0, 1, 0, 1, 0],
-        [0, 0, 0, 0, 0],
-        [1, 0, 0, 0, 1],
-        [0, 1, 1, 1, 0],
-    ],
-    [
-        [0, 0, 0, 0, 0],
-        [0, 1, 0, 1, 0],
-        [0, 0, 0, 0, 0],
-        [0, 1, 1, 1, 0],
-        [1, 0, 0, 0, 1],
-    ],
+led_images = []
+fallback_happy_image = [
+    [0, 0, 0, 0, 0],
+    [0, 1, 0, 1, 0],
+    [0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 1],
+    [0, 1, 1, 1, 0],
 ]
 
 send_image_base = [
@@ -153,7 +145,14 @@ def send_message(message_to_send):
 
 def get_image(image_index):
     """Returns the image in the specified index, as a string where each row is seperated by a :"""
-    return matrix_to_image(led_images[image_index])
+    return matrix_to_image(get_image_matrix(image_index))
+
+
+def get_image_matrix(image_index):
+    """Returns a received image, or the happy fallback if none are available."""
+    if not led_images:
+        return fallback_happy_image
+    return led_images[image_index % len(led_images)]
 
 
 def build_send_image(frame_index):
@@ -401,6 +400,8 @@ while True:
                 message_complete = True
         if "reintroduce" in message:
             known = False
+            led_images = []
+            message_number = 0
             last_known_ping = time.ticks_ms() - (
                 (10 - int(id_number)) * 100
             )  # Offset the time so that the micro:bits don't all respond at once, and so that the micro:bits with the lowest id respond first
@@ -414,11 +415,13 @@ while True:
             unpackedNewImage = unpack_image(packedNewImage)
             if not unpackedNewImage in led_images:
                 led_images.append(unpackedNewImage)
+                message_number = 0
         if "removeImg" in message:
             packedImageToRemove = message.split("_")[1]
             unpackedImageToRemove = unpack_image(packedImageToRemove)
             if unpackedImageToRemove in led_images:
                 led_images.remove(unpackedImageToRemove)
+                message_number = message_number % len(led_images) if led_images else 0
         if "settings" in message:
             encryptable = message.split("_")[1] == "1"
             auto_encryptable = message.split("_")[2] == "1"
@@ -523,9 +526,10 @@ while True:
 
         if both_buttons_pressed():
             output_message = [[], [], [], [], []]
+            selected_image = get_image_matrix(message_number)
             for i in range(5):
                 for j in range(5):
-                    output_message[i].append(led_images[message_number][i][j])
+                    output_message[i].append(selected_image[i][j])
             if encryptable:
                 display.show(Image("00000:" "09000:" "90999:" "09009:" "00000"))
                 sleep(1000)
@@ -547,14 +551,12 @@ while True:
             break
 
         if button_a_was_released():
-            message_number = (
-                len(led_images) - 1 if message_number == 0 else message_number - 1
-            )
+            image_count = len(led_images) or 1
+            message_number = (message_number - 1) % image_count
 
         if button_b_was_released():
-            message_number = (
-                0 if message_number == len(led_images) - 1 else message_number + 1
-            )
+            image_count = len(led_images) or 1
+            message_number = (message_number + 1) % image_count
 
         display.show(Image(get_image(message_number)))
 

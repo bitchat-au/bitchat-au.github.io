@@ -1,9 +1,16 @@
-import { areImagesEqual, type ImageMatrix } from '../helpers/images';
+import {
+	areImagesEqual,
+	COMMON_IMAGES,
+	decodeCommonImages,
+	encodeCommonImages,
+	type ImageMatrix
+} from '../helpers/images';
 
+export const defaultImages: ImageMatrix[] = $state(loadDefaultImages());
 export const userImages: ImageMatrix[] = $state(loadFromLocalStorage() ?? []);
 
 export function addUserImage(image: ImageMatrix) {
-	const exists = userImages.some((img) => areImagesEqual(img, image));
+	const exists = getAvailableImages().some((img) => areImagesEqual(img, image));
 	if (exists) return false;
 
 	userImages.push(image);
@@ -20,6 +27,43 @@ export function removeUserImage(image: ImageMatrix) {
 	}
 
 	return false;
+}
+
+export function getAvailableImages(): ImageMatrix[] {
+	return [...defaultImages, ...userImages].filter(
+		(image, index, images) =>
+			images.findIndex((candidate) => areImagesEqual(candidate, image)) === index
+	);
+}
+
+function loadDefaultImages(): ImageMatrix[] {
+	if (typeof window !== 'undefined') {
+		const params = new URLSearchParams(window.location.search);
+		if (params.has('images')) {
+			const images = decodeCommonImages(params.get('images') ?? '');
+			const url = new URL(window.location.href);
+			url.searchParams.delete('images');
+			window.history.replaceState(window.history.state, '', url);
+			if (images) {
+				saveDefaultImages(images);
+				return images;
+			}
+			console.warn('Ignoring invalid images URL parameter.');
+		}
+	}
+
+	const storedImages = localStorage.getItem('defaultImages');
+	if (storedImages) {
+		const images = decodeCommonImages(storedImages);
+		if (images) return images;
+		console.warn('Ignoring invalid stored default images.');
+	}
+
+	return [COMMON_IMAGES.HAPPY, COMMON_IMAGES.SAD];
+}
+
+function saveDefaultImages(images: ImageMatrix[]) {
+	localStorage.setItem('defaultImages', encodeCommonImages(images));
 }
 
 function saveToLocalStorage() {

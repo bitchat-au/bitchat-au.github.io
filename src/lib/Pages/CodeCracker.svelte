@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { scope } from '@i18n';
 	import { COMMON_IMAGES, encryptImage, type ImageMatrix } from '../../helpers/images';
-	import { userImages } from '../../services/user_images.svelte';
+	import { getAvailableImages } from '../../services/user_images.svelte';
 	import ImageMatrixRenderer from '../Components/ImageMatrixRenderer.svelte';
 
 	const scopedT = scope('codeCracker');
@@ -18,7 +18,7 @@
 	function generateImage() {
 		const candidates =
 			imageSelection == 'own'
-				? [...userImages, COMMON_IMAGES.SAD, COMMON_IMAGES.HAPPY]
+				? getAvailableImages()
 				: [
 						COMMON_IMAGES.SAD,
 						COMMON_IMAGES.HAPPY,

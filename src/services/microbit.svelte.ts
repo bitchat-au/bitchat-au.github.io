@@ -12,7 +12,7 @@ import { showPrompt, unpackDialogResult } from './dialog_manager.svelte';
 import { Features, features } from './features.svelte';
 import { friendlyLogService, LogType } from './friendly_log.svelte';
 import { MicrobitSerialConnection } from './serial_connection';
-import { userImages } from './user_images.svelte';
+import { getAvailableImages } from './user_images.svelte';
 
 type BooleanInt = 0 | 1;
 interface MessagesToMicrobit {
@@ -254,7 +254,7 @@ class MicrobitService {
 	}
 
 	public async broadcastImages() {
-		for await (const image of userImages) {
+		for await (const image of getAvailableImages()) {
 			await this.writeToMB('knownImg', packImage(image));
 			await new Promise((resolve) => setTimeout(resolve, 100)); // Wait for 100ms to avoid overwhelming the micro:bit
 		}

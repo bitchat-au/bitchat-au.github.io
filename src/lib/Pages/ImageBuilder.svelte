@@ -1,7 +1,17 @@
 <script lang="ts">
 	import type { ImageMatrix } from '../../helpers/images';
-	import { COMMON_IMAGES, createImageWithCaption, isEmptyImage } from '../../helpers/images';
-	import { addUserImage, removeUserImage, userImages } from '../../services/user_images.svelte';
+	import {
+		areImagesEqual,
+		COMMON_IMAGES,
+		createImageWithCaption,
+		isEmptyImage
+	} from '../../helpers/images';
+	import {
+		addUserImage,
+		defaultImages,
+		removeUserImage,
+		userImages
+	} from '../../services/user_images.svelte';
 	import { microbitService } from '../../services/microbit.svelte';
 	import Icon from '../Components/Icon.svelte';
 	import ImageMatrixRenderer from '../Components/ImageMatrixRenderer.svelte';
@@ -18,6 +28,11 @@
 		[0, 1, 1, 1, 0],
 		[0, 0, 0, 0, 0]
 	]);
+	const customImages = $derived(
+		userImages.filter(
+			(image) => !defaultImages.some((defaultImage) => areImagesEqual(defaultImage, image))
+		)
+	);
 
 	const clearImage = () => (imageUnderConstruction = COMMON_IMAGES.EMPTY);
 
@@ -35,7 +50,10 @@
 	};
 
 	const onRemove = (image: ImageMatrix) => {
-		if (removeUserImage(image)) {
+		if (
+			removeUserImage(image) &&
+			!defaultImages.some((defaultImage) => areImagesEqual(defaultImage, image))
+		) {
 			microbitService.removeImageFromMB(image);
 		}
 	};
@@ -68,9 +86,10 @@
 	<h2>{scopedT('savedImages')}</h2>
 
 	<div class="saved-images" role="list" aria-label={scopedT('savedImagesAriaLabel')}>
-		<ImageMatrixRenderer matrix={COMMON_IMAGES.HAPPY} class="saved-image" />
-		<ImageMatrixRenderer matrix={COMMON_IMAGES.SAD} class="saved-image" />
-		{#each userImages as image (image)}
+		{#each defaultImages as image (image)}
+			<ImageMatrixRenderer matrix={image} class="saved-image" />
+		{/each}
+		{#each customImages as image (image)}
 			<button
 				class="saved-image no-style"
 				onclick={() => onRemove(image)}

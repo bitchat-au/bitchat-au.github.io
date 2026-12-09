@@ -395,4 +395,29 @@ export const COMMON_IMAGES = Object.freeze({
 	)
 });
 
+export function encodeCommonImages(images: ImageMatrix[]): string {
+	return images.map(packImage).join(',');
+}
+
+export function decodeCommonImages(encoded: string): ImageMatrix[] | undefined {
+	if (!encoded) return undefined;
+
+	const commonImagesByCode = new Map(
+		Object.values(COMMON_IMAGES).map((image) => [packImage(image), image])
+	);
+	const selectedImages: ImageMatrix[] = [];
+	const seenCodes = new Set<string>();
+
+	for (const code of encoded.split(',')) {
+		const image = commonImagesByCode.get(code);
+		if (!image) return undefined;
+		if (!seenCodes.has(code)) {
+			seenCodes.add(code);
+			selectedImages.push(image);
+		}
+	}
+
+	return selectedImages.length >= 2 ? selectedImages : undefined;
+}
+
 registerOnWindow('COMMON_IMAGES', COMMON_IMAGES);
