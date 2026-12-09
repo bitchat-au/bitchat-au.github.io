@@ -3,6 +3,7 @@ import type { ImageMatrix } from '../helpers/images';
 export enum LogType {
 	Device,
 	Message,
+	BlockedMessage,
 	DebugRadioRX,
 	DebugRadioTX
 }
@@ -15,6 +16,7 @@ export interface FriendLogs {
 		message: ImageMatrix,
 		encrypted: boolean
 	];
+	[LogType.BlockedMessage]: [senderName: string, recipientName: string, message: ImageMatrix];
 	[LogType.DebugRadioRX]: [message: string];
 	[LogType.DebugRadioTX]: [message: string];
 }

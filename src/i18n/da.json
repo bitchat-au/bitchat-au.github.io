@@ -40,6 +40,7 @@
 		"log": "Besked trafik",
 		"image-builder": "Billed byggeren",
 		"code-cracker": "Kode knækkeren",
+		"blocked-messages": "Blokerede beskeder",
 		"empty": "Vent på instruktioner fra din lærer"
 	},
 	"devices": {
@@ -91,6 +92,14 @@
 		"serverTitle": "Bit:Chat server",
 		"clearLog": "Ryd log"
 	},
+	"blockedMessages": {
+		"title": "Bloker beskeder",
+		"description": "Vælg billeder, som serveren skal blokere.",
+		"customImage": "Gemt brugerdefineret billede",
+		"blocked": "Blokeret",
+		"allowed": "Tilladt",
+		"toggleImage": "Skift blokering for dette billede"
+	},
 	"imageMatrixRenderer": {
 		"pixelTitle": "Pixel ({row}, {col})",
 		"highlightedPixelAriaLabel": "Markeret pixel ({row}, {col})"
@@ -136,6 +145,7 @@
 		"KodeKnækkeren": "Kode knækker",
 		"Router": "Modtager",
 		"AutoRouter": "Auto Modtager",
+		"MessageBlocking": "Beskedblokering",
 		"Encryption": "Kryptering",
 		"AutoEncryption": "Auto Kryptering",
 		"Hacker": "Hacker",
@@ -148,6 +158,7 @@
 			"KodeKnækkeren": "Lader eleverne prøve krafter med at knække koden til et krypteret billede",
 			"Router": "Tillader eleverne at vælge modtager af deres beskeder, samt at styre hvem der modtager beskederne ved hjælp af serveren",
 			"AutoRouter": "Sender automatisk beskederne til den rigtige modtager, uden at eleverne skal vælge modtageren",
+			"MessageBlocking": "Lader eleverne vælge billeder, som serveren blokerer i stedet for at videresende",
 			"Encryption": "Lader eleverne kryptere deres beskeder, så de kun kan læses af den rigtige modtager",
 			"AutoEncryption": "Krypterer automatisk beskederne",
 			"Hacker": "Lader eleverne ændre i beskederne ved hjælp af serveren inden de sendes videre til modtageren",
@@ -161,6 +172,7 @@
 			"KodeKnækkeren": "knæk",
 			"Router": "modtager",
 			"AutoRouter": "auto-modtager",
+			"MessageBlocking": "bloker",
 			"Encryption": "krypter",
 			"AutoEncryption": "auto-krypter",
 			"Hacker": "hack",

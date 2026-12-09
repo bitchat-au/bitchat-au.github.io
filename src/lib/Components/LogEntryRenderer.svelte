@@ -64,6 +64,30 @@
 			<ImageMatrixRenderer matrix={getDeviceImage(recipientName)} class="recipient" />
 			<ImageMatrixRenderer matrix={message} class="message" />
 		</div>
+	{:else if entry.type === LogType.BlockedMessage}
+		{@const [senderName, recipientName, message] =
+			entry.message as FriendLogs[LogType.BlockedMessage]}
+		{@const messageAsString = message.map((row) => row.join('')).join(':')}
+
+		<label
+			role={showTranslator ? 'button' : 'presentation'}
+			class="no-style image-string blocked"
+			for={`translator-${entryId}`}
+		>
+			[{senderName}] ---&#8203;&gt; [{recipientName}] --- {messageAsString} BLOCKED
+			<input
+				class="translator-toggle"
+				type="checkbox"
+				disabled={!showTranslator}
+				name="translator-toggle"
+				id="translator-{entryId}"
+				onclick={scrollTranslatorIntoView}
+			/>
+		</label>
+
+		<div class="translated blocked-preview" id="translator-{entryId}">
+			<ImageMatrixRenderer matrix={message} class="blocked-message-image" />
+		</div>
 	{:else if entry.type === LogType.DebugRadioRX}
 		<span class="debug-rx">&lt;&lt; {entry.message}</span>
 	{:else if entry.type === LogType.DebugRadioTX}
@@ -103,6 +127,18 @@
 		}
 		.translated {
 			display: flex;
+		}
+	}
+
+	.translated.blocked-preview {
+		width: 5rem;
+		height: 5rem;
+		padding: 4px;
+
+		:global(.blocked-message-image) {
+			position: static;
+			width: 100%;
+			max-width: none;
 		}
 	}
 
@@ -156,5 +192,9 @@
 
 	.debug-tx {
 		color: #a0ffa0;
+	}
+
+	.blocked {
+		color: var(--danger);
 	}
 </style>

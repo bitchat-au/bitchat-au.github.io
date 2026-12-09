@@ -6,12 +6,15 @@
 	import Icon from '../Components/Icon.svelte';
 	import CodeCracker from '../Pages/CodeCracker.svelte';
 	import ImageBuilder from '../Pages/ImageBuilder.svelte';
+	import BlockedMessages from '../Pages/BlockedMessages.svelte';
 	import MessageLog from '../Pages/MessageLog.svelte';
 
-	let view: 'log' | 'image-builder' | 'code-cracker' | 'empty' = $state(chooseDefaultView());
+	let view: 'log' | 'blocked-messages' | 'image-builder' | 'code-cracker' | 'empty' =
+		$state(chooseDefaultView());
 
 	function chooseDefaultView(): typeof view {
 		if (features.isActive(Features.Server)) return 'log';
+		if (features.isActive(Features.MessageBlocking)) return 'log';
 		if (features.isActive(Features.ImageBuilder)) return 'image-builder';
 		if (features.isActive(Features.KodeKnækkeren)) return 'code-cracker';
 		return 'empty';
@@ -21,6 +24,7 @@
 	$effect(() => {
 		if (
 			(view === 'log' && !features.isActive(Features.Server)) ||
+			(view === 'blocked-messages' && !features.isActive(Features.MessageBlocking)) ||
 			(view === 'image-builder' && !features.isActive(Features.ImageBuilder)) ||
 			(view === 'code-cracker' && !features.isActive(Features.KodeKnækkeren)) ||
 			view === 'empty'
@@ -39,6 +43,13 @@
 						<li class:active={view === 'log'}>
 							<button class="no-style" onclick={() => (view = 'log')}
 								><Icon name="code-block" /> {t('nav.log')}</button
+							>
+						</li>
+					{/if}
+					{#if features.isActive(Features.MessageBlocking)}
+						<li class:active={view === 'blocked-messages'}>
+							<button class="no-style" onclick={() => (view = 'blocked-messages')}
+								><Icon name="times-circle" /> {t('nav.blocked-messages')}</button
 							>
 						</li>
 					{/if}
@@ -63,6 +74,9 @@
 
 		{#if view === 'log'}
 			<MessageLog />
+		{/if}
+		{#if view === 'blocked-messages'}
+			<BlockedMessages />
 		{/if}
 		{#if view === 'image-builder'}
 			<ImageBuilder />

@@ -10,6 +10,7 @@ import { alert } from '../helpers/popup';
 import { registerOnWindow } from '../helpers/window';
 import { showPrompt, unpackDialogResult } from './dialog_manager.svelte';
 import { Features, features } from './features.svelte';
+import { blockedImagesService } from './blocked_images.svelte';
 import { friendlyLogService, LogType } from './friendly_log.svelte';
 import { MicrobitSerialConnection } from './serial_connection';
 import { userImages } from './user_images.svelte';
@@ -143,6 +144,14 @@ class MicrobitService {
 		const encryptionCode = messageParts[4] || null;
 
 		console.log('New message: ', { sender: senderName, receiver, messageImage });
+
+		if (
+			features.isActive(Features.MessageBlocking) &&
+			blockedImagesService.isBlocked(messageImage)
+		) {
+			this.logService.addLog(LogType.BlockedMessage, senderName, receiver, messageImage);
+			return;
+		}
 
 		if (features.isActive(Features.Router) && !features.isActive(Features.AutoRouter)) {
 			this.writeToMB('nmComp');

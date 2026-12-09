@@ -40,6 +40,7 @@
 		"log": "Message traffic",
 		"image-builder": "Image builder",
 		"code-cracker": "Code cracker",
+		"blocked-messages": "Blocked messages",
 		"empty": "Wait for instructions from your teacher"
 	},
 	"devices": {
@@ -91,6 +92,14 @@
 		"serverTitle": "Bit:Chat server",
 		"clearLog": "Clear log"
 	},
+	"blockedMessages": {
+		"title": "Block messages",
+		"description": "Select images that the server should block.",
+		"customImage": "Saved custom image",
+		"blocked": "Blocked",
+		"allowed": "Allowed",
+		"toggleImage": "Toggle blocking for this image"
+	},
 	"imageMatrixRenderer": {
 		"pixelTitle": "Pixel ({row}, {col})",
 		"highlightedPixelAriaLabel": "Highlighted pixel ({row}, {col})"
@@ -136,6 +145,7 @@
 		"KodeKnækkeren": "Code cracker",
 		"Router": "Router",
 		"AutoRouter": "Auto Router",
+		"MessageBlocking": "Message blocking",
 		"Encryption": "Encryption",
 		"AutoEncryption": "Auto Encryption",
 		"Hacker": "Hacker",
@@ -148,6 +158,7 @@
 			"KodeKnækkeren": "Allows students to try their hand at cracking the code of an encrypted image",
 			"Router": "Allows students to choose the recipient of their messages, as well as control who receives messages through the server",
 			"AutoRouter": "Automatically sends messages to the correct recipient, without students needing to choose the recipient",
+			"MessageBlocking": "Lets students choose images that the server blocks instead of forwarding",
 			"Encryption": "Allows students to encrypt their messages, so they can only be read by the correct recipient",
 			"AutoEncryption": "Automatically encrypts messages",
 			"Hacker": "Allows students to modify messages through the server before they are sent to the recipient",
@@ -161,6 +172,7 @@
 			"KodeKnækkeren": "crack",
 			"Router": "router",
 			"AutoRouter": "auto-router",
+			"MessageBlocking": "block",
 			"Encryption": "encrypt",
 			"AutoEncryption": "auto-encrypt",
 			"Hacker": "hack",

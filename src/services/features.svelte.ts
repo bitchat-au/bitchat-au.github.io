@@ -13,6 +13,7 @@ export enum Features {
 	KodeKnækkeren = 'KodeKnækkeren',
 	Router = 'Router',
 	AutoRouter = 'AutoRouter',
+	MessageBlocking = 'MessageBlocking',
 	Encryption = 'Encryption',
 	AutoEncryption = 'AutoEncryption',
 	Hacker = 'Hacker',
@@ -25,6 +26,7 @@ const featuresConfig: FeatureConfig = {
 	[Features.Router]: { passwords: passwords('Router') },
 	[Features.AutoRouter]: { parent: Features.Router, passwords: passwords('AutoRouter') },
 	[Features.Server]: { passwords: passwords('Server') },
+	[Features.MessageBlocking]: { passwords: passwords('MessageBlocking') },
 	[Features.ImageBuilder]: { passwords: [...passwords('ImageBuilder'), 'billedbygger'] }, // Add 'billedbygger' as a quick fix to conform to password presented on workshop powerpoint.
 	[Features.Translator]: { passwords: passwords('Translator') },
 	[Features.Encryption]: { passwords: passwords('Encryption') },
